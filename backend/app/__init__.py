@@ -1,0 +1,1 @@
+"""ContractLens backend application package."""

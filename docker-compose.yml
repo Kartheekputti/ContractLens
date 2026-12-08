@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: contractlens-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-contractlens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-contractlens}
+      POSTGRES_DB: ${POSTGRES_DB:-contractlens}
+    ports:
+      - "5432:5432"
+    volumes:
+      - contractlens_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-contractlens} -d ${POSTGRES_DB:-contractlens}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  contractlens_pgdata:
